@@ -23,14 +23,14 @@
 #home::before {
   content: "";
   position: absolute;
-  inset: -20%;
+  inset: -50%;
 
   background-image: url("Eyes.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
 
-  transform: rotate(90deg);
+  transform: rotate(1deg);
   z-index: 0;
 }
 
