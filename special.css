@@ -21,9 +21,9 @@
 /* ROTATED BACKGROUND IMAGE */
 
 #home::before {
-  content: "Eyes.jpg";
+  content: "";
   position: absolute;
-  inset: -50%;
+  inset: -20%;
 
   background-image: url("Eyes.jpg");
   background-repeat: no-repeat;
