@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -8,65 +7,59 @@
 #home {
   width: 100%;
   height: 100vh;
-  position: relative;
-  overflow: hidden;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background-color: rgba(255, 255, 255, 0.16);
-}
-
-/* ROTATED BACKGROUND IMAGE */
-
-#home::before {
-  content: "Eyes.jpg";
-  position: absolute;
-  inset: -50%;
-
-  background-image: url("Eyes.jpg");
+  background-image: url(Eyes.jpg);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
+  background-color: rgba(255, 255, 255, 0.16);
+  background-blend-mode: overlay;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-attachment: fixed;
 
-  transform: rotate(1deg);
-  z-index: 0;
+  animation-name: bg-change;
+  animation-duration: 15s;
+  animation-timing-function: linear;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+
+  overflow: hidden;
 }
 
-/* HOME CONTENT */
+@keyframes bg-change {
+  from {
+    background-image: url(Eyes.jpg);
+  }
+
+  to {
+    background-image: url(Eyes.jpg);
+  }
+}
 
 .home_section {
   width: 80%;
   min-height: 400px;
-
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 10px;
-
-  position: relative;
-  z-index: 1;
 }
 
-/************** HEART **************/
+/**************/
 
 #container {
   width: 30vw;
   aspect-ratio: 1;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   animation: Beat 2s ease infinite alternate;
 
   position: absolute;
   left: 35%;
   top: -7%;
-  z-index: 2;
 }
-
 #container a {
   position: absolute;
   text-decoration: none;
@@ -75,14 +68,12 @@
   font-weight: 700;
   font-family: cursive;
 }
-
 #container span {
   color: rgb(255, 255, 255);
   font-weight: 300;
   font-size: 10px;
   padding-top: 100px;
 }
-
 .left {
   background-color: red;
   height: 12vw;
@@ -91,7 +82,6 @@
   rotate: -47deg;
   translate: 30%;
 }
-
 .right {
   background-color: red;
   height: 12vw;
@@ -100,25 +90,20 @@
   rotate: 47deg;
   translate: -30%;
 }
-
 @keyframes Beat {
   0% {
     transform: scale(120%);
     filter: drop-shadow(10px 10px 6px #f00606);
   }
-
   40% {
     transform: scale(100%);
     filter: drop-shadow(10px 10px 60px #f00606);
   }
-
   100% {
     transform: scale(120%);
     filter: drop-shadow(10px 10px 90px #f00606);
   }
 }
-
-/************** H2 TEXT **************/
 
 h2 {
   position: absolute;
@@ -128,24 +113,18 @@ h2 {
   white-space: nowrap;
   bottom: 8%;
   text-align: center;
-  z-index: 2;
-
   animation: flicker 0.5s ease-in-out infinite alternate;
 }
-
 @keyframes flicker {
   0% {
     opacity: 0.8;
     text-shadow: 2px 2px 10px rgb(0, 0, 0);
   }
-
   100% {
     opacity: 1;
     text-shadow: 2px 2px 20px rgb(255, 0, 0);
   }
 }
-
-/************** H1 TEXT **************/
 
 h1 {
   color: #ffffff;
@@ -154,47 +133,33 @@ h1 {
   font-family: cursive;
   letter-spacing: 7px;
   cursor: pointer;
-
   position: absolute;
   bottom: 30%;
-  z-index: 2;
 }
-
 h1 span {
   transition: 0.2s linear;
 }
-
 h1:hover span:nth-child(1) {
   margin-right: 5px;
 }
-
 h1:hover span:nth-child(1):after {
   content: "💖";
 }
-
 h1:hover span:nth-child(2) {
   margin-left: 30px;
 }
-
 h1:hover span {
   color: #fff;
-  text-shadow: 0 0 10px #da2626,
-               0 0 20px #e74343,
-               0 0 40px #fff;
+  text-shadow: 0 0 10px #da2626, 0 0 20px #e74343, 0 0 40px #fff;
 }
-
-/************** MOBILE **************/
-
 @media only screen and (min-device-width: 320px) and (max-device-width: 480px) {
   h2,
   p {
     font-size: 10px;
   }
-
   .left {
     height: 22vw;
   }
-
   .right {
     height: 22vw;
   }
