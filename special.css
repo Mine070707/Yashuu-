@@ -21,7 +21,7 @@
 /* ROTATED BACKGROUND IMAGE */
 
 #home::before {
-  content: "";
+  content: "Eyes.jpg";
   position: absolute;
   inset: -50%;
 
